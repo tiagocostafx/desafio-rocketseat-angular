@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ProductsService } from '../../services/products';
 import { INewProductRequest } from '../../interfaces/new-product-request';
 import { take } from 'rxjs';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-new-product',
@@ -15,12 +16,13 @@ export class NewProduct {
   productImageBase64 = '';
   productForm = new FormGroup({
     title: new FormControl('', Validators.required),
-    price: new FormGroup(0, Validators.required),
+    price: new FormControl(0, Validators.required),
     description: new FormControl('', Validators.required),
     category: new FormControl('', Validators.required),
   });
 
   private readonly _productsService = inject(ProductsService);
+  private readonly _router = inject(Router);
 
   saveProduct() {
     if (this.productForm.invalid || !this.productImageBase64) return;
@@ -67,5 +69,9 @@ export class NewProduct {
     };
 
     reader.readAsDataURL(file);
+  }
+
+  cancel() {
+    this._router.navigate(['/products']);
   }
 }
